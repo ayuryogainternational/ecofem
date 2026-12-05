@@ -48,7 +48,7 @@
           <a href="#contact" class="nav-link" data-section="contact">Contact</a>
         </nav>
 
-        <a href="#contact" class="btn btn-primary btn-sm nav-quote-btn" data-preselect="Both Solutions">
+        <a href="#contact" class="btn btn-pink btn-sm nav-quote-btn" data-preselect="Both Solutions">
           <span>Get a Quote</span>
           <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M7 17 17 7"></path>
@@ -86,7 +86,7 @@
         <a href="#applications" class="mobile-nav-link" data-section="applications">Applications</a>
         <a href="#about" class="mobile-nav-link" data-section="about">About Us</a>
         <a href="#contact" class="mobile-nav-link" data-section="contact">Contact</a>
-        <a href="#contact" class="btn btn-primary btn-block mobile-quote-btn" data-preselect="Both Solutions">
+        <a href="#contact" class="btn btn-pink btn-block mobile-quote-btn" data-preselect="Both Solutions">
           <span>Get a Quote</span>
           <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M7 17 17 7"></path>
@@ -98,11 +98,15 @@
   </header>
 
   <main>
-    <!-- Hero Section -->
-    <section id="home" class="hero-section">
-      <div class="hero-ambient" aria-hidden="true">
-        <div class="ambient-orb ambient-green"></div>
-        <div class="ambient-orb ambient-pink"></div>
+    <!-- Hero / Slider Section -->
+    <section id="home" class="hero-section hero-slider">
+      <div class="hero-bg-media" aria-hidden="true">
+        <img
+          src="assets/hero-slider-bg.jpg"
+          alt="EcoFEM Sanitary Napkin Vending Machine and Incinerator installed in a luxury washroom"
+          class="hero-bg-img"
+        />
+        <div class="hero-bg-overlay"></div>
       </div>
 
       <div class="container hero-grid">
@@ -114,7 +118,7 @@
 
           <h1 class="hero-title">
             Redefining Women&apos;s Hygiene Through
-            <span class="eco-gradient-text">Smart Innovation.</span>
+            <span class="hero-title-accent">Smart Innovation.</span>
           </h1>
 
           <p class="hero-subtitle">
@@ -122,15 +126,15 @@
           </p>
 
           <div class="hero-actions">
-            <a href="#products" class="btn btn-primary btn-lg">
+            <a href="#products" class="btn btn-pink btn-lg">
               <span>Explore Our Solutions</span>
               <svg class="icon-sm icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M5 12h14"></path>
                 <path d="m12 5 7 7-7 7"></path>
               </svg>
             </a>
-            <a href="#contact" class="btn btn-outline btn-lg" data-preselect="Both Solutions">
-              <svg class="icon-sm icon-pink" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <a href="#contact" class="btn btn-glass-white btn-lg" data-preselect="Both Solutions">
+              <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
               </svg>
               <span>Request a Consultation</span>
@@ -139,14 +143,14 @@
 
           <div class="hero-tagline-strip">
             <div class="tagline-item">
-              <svg class="icon-sm icon-green" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path>
                 <path d="m9 12 2 2 4-4"></path>
               </svg>
               <strong>Cleaner. Safer. Brighter Tomorrow.</strong>
             </div>
-            <div class="tagline-item muted">
-              <svg class="icon-sm icon-pink" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <div class="tagline-item">
+              <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"></path>
               </svg>
               <span>A Complete Solution for Hygiene and Convenience.</span>
@@ -154,36 +158,10 @@
           </div>
         </div>
 
-        <div class="hero-visual reveal">
-          <div class="hero-stage">
-            <div class="stage-blob stage-blob-pink" aria-hidden="true"></div>
-            <div class="stage-blob stage-blob-green" aria-hidden="true"></div>
-
-            <div class="floating-leaf leaf-top-left" aria-hidden="true">
-              <svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"></path>
-                <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"></path>
-              </svg>
-            </div>
-
-            <div class="floating-leaf leaf-bottom-right" aria-hidden="true">
-              <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"></path>
-                <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"></path>
-              </svg>
-            </div>
-
-            <div class="hero-floating-badge">
-              <span class="dot-pink"></span>
-              <span>Complete Hygiene Solution</span>
-            </div>
-
-            <img
-              src="assets/products/hero-machine.png"
-              alt="EcoFEM Sanitary Napkin Vending Machine and Incinerator Unit"
-              class="hero-machine-img"
-            />
-            <div class="machine-floor-shadow" aria-hidden="true"></div>
+        <div class="hero-visual hero-visual-overlay reveal">
+          <div class="hero-floating-badge hero-badge-slider">
+            <span class="dot-pink"></span>
+            <span>Complete Hygiene Solution</span>
           </div>
         </div>
       </div>
