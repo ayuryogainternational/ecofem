@@ -1322,6 +1322,41 @@
     </div>
   </div>
 
+  <!-- Custom Leaf Cursor & Trail Layer (Desktop Fine Pointer) -->
+  <div id="leaf-trail-layer" class="leaf-trail-layer" aria-hidden="true"></div>
+  <div id="leaf-cursor-ring" class="leaf-cursor-ring" aria-hidden="true"></div>
+  <div id="leaf-cursor" class="leaf-cursor" aria-hidden="true">
+    <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" class="leaf-cursor-svg">
+      <defs>
+        <linearGradient id="leafCursorGrad" x1="4" y1="4" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#48A84E" />
+          <stop offset="55%" stop-color="#38853D" />
+          <stop offset="100%" stop-color="#173F2A" />
+        </linearGradient>
+      </defs>
+      <path
+        d="M5 5C14.5 5.2 24.8 9.2 28.8 18.6C31.2 24.3 29.8 29.4 26.2 31.2C20.5 34 11.4 29.4 8.2 21.8C5.6 15.6 5.1 9.6 5 5Z"
+        fill="url(#leafCursorGrad)"
+        stroke="#FFFFFF"
+        stroke-width="1.6"
+        stroke-linejoin="round"
+      />
+      <path
+        d="M7.5 7.8C13.8 14.2 19.8 21.4 25.5 29.5"
+        stroke="#FCEAF2"
+        stroke-width="1.5"
+        stroke-linecap="round"
+      />
+      <path
+        d="M14.2 14.8C17.2 14.3 19.6 14.6 21.6 15.6M17.8 19.2C20.8 18.8 23.2 19.3 25 20.5M14.2 15.1C13.5 18 13.7 20.5 14.6 22.8"
+        stroke="#FCEAF2"
+        stroke-opacity="0.75"
+        stroke-width="1.1"
+        stroke-linecap="round"
+      />
+    </svg>
+  </div>
+
   <script src="js/main.js"></script>
 </body>
 </html>

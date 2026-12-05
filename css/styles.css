@@ -1928,6 +1928,146 @@ button { font-family: inherit; cursor: pointer; }
 .modal-highlights li { position: relative; padding-left: 1.25rem; }
 .modal-highlights li::before { content: '✓'; position: absolute; left: 0; color: var(--eco-green); font-weight: 700; }
 
+/* ==========================================================================
+   Custom Luxury Leaf Cursor & Botanical Motion Trail
+   ========================================================================== */
+@media (hover: hover) and (pointer: fine) {
+  html.has-leaf-cursor,
+  html.has-leaf-cursor * {
+    cursor: none !important;
+  }
+}
+
+.leaf-trail-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 9997;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.leaf-cursor-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 9998;
+  width: 38px;
+  height: 38px;
+  border-radius: 9999px;
+  border: 1.5px solid rgba(56, 133, 61, 0.45);
+  background: radial-gradient(circle, rgba(236, 38, 133, 0.08) 0%, rgba(56, 133, 61, 0.05) 65%, transparent 100%);
+  pointer-events: none;
+  opacity: 0;
+  transform: translate3d(-100px, -100px, 0);
+  transition:
+    width 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    height 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.25s ease,
+    background 0.25s ease,
+    opacity 0.2s ease;
+  will-change: transform;
+}
+
+.leaf-cursor-ring.visible {
+  opacity: 1;
+}
+
+.leaf-cursor-ring.is-interactive {
+  width: 54px;
+  height: 54px;
+  border-color: rgba(236, 38, 133, 0.72);
+  background: radial-gradient(circle, rgba(236, 38, 133, 0.18) 0%, transparent 72%);
+  box-shadow: 0 0 20px rgba(236, 38, 133, 0.22);
+}
+
+.leaf-cursor-ring.is-pressed {
+  width: 28px;
+  height: 28px;
+  border-color: var(--eco-pink);
+}
+
+.leaf-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 9999;
+  width: 30px;
+  height: 30px;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate3d(-100px, -100px, 0);
+  filter: drop-shadow(0 6px 12px rgba(23, 63, 42, 0.28));
+  transition: opacity 0.2s ease, filter 0.25s ease;
+  will-change: transform;
+}
+
+.leaf-cursor.visible {
+  opacity: 1;
+}
+
+.leaf-cursor.is-interactive {
+  filter: drop-shadow(0 8px 16px rgba(236, 38, 133, 0.42));
+}
+
+.leaf-cursor-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.leaf-cursor.is-interactive .leaf-cursor-svg {
+  transform: scale(1.18) rotate(-8deg);
+}
+
+.leaf-cursor.is-pressed .leaf-cursor-svg {
+  transform: scale(0.86) rotate(8deg);
+}
+
+/* Floating Leaf Trail Particles */
+.leaf-particle {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  will-change: transform, opacity;
+  animation: leafDrift var(--p-dur, 950ms) cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes leafDrift {
+  0% {
+    opacity: 0.92;
+    transform: translate3d(var(--p-x), var(--p-y), 0) rotate(var(--p-rot0, 0deg)) scale(var(--p-scale, 1));
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(calc(var(--p-x) + var(--p-dx, 14px)), calc(var(--p-y) + var(--p-dy, -38px)), 0) rotate(var(--p-rot1, 95deg)) scale(0.25);
+  }
+}
+
+.leaf-click-ripple {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  border: 2px solid rgba(236, 38, 133, 0.7);
+  pointer-events: none;
+  animation: clickRipple 620ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes clickRipple {
+  0% {
+    opacity: 0.85;
+    transform: translate3d(calc(var(--r-x) - 50%), calc(var(--r-y) - 50%), 0) scale(0.5);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(calc(var(--r-x) - 50%), calc(var(--r-y) - 50%), 0) scale(4.2);
+  }
+}
+
 /* Respect Reduced Motion Preferences */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {

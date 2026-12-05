@@ -358,4 +358,153 @@
   if (yearEl) {
     yearEl.textContent = String(new Date().getFullYear());
   }
+
+  /* ------------------------------------------------------------------------
+     11. Custom Luxury Leaf Cursor, Dynamic Tilt & Floating Leaf Trail
+     ------------------------------------------------------------------------ */
+  const hasFinePointer =
+    window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const leafCursor = document.getElementById('leaf-cursor');
+  const leafRing = document.getElementById('leaf-cursor-ring');
+  const trailLayer = document.getElementById('leaf-trail-layer');
+
+  if (hasFinePointer && !prefersReducedMotion && leafCursor && leafRing && trailLayer) {
+    document.documentElement.classList.add('has-leaf-cursor');
+
+    let mouseX = -100;
+    let mouseY = -100;
+    let ringX = -100;
+    let ringY = -100;
+    let lastTrailX = -100;
+    let lastTrailY = -100;
+    let lastTrailTime = 0;
+    let currentTilt = 0;
+    let targetTilt = 0;
+    let isVisible = false;
+
+    const interactiveSelector =
+      'a, button, input, select, textarea, .product-card, .highlight-card, .benefit-card, .app-card, .feature-card, .phone-card';
+
+    function spawnLeafParticle(x, y, burst) {
+      if (trailLayer.childElementCount > 28) {
+        trailLayer.firstElementChild.remove();
+      }
+      const el = document.createElement('span');
+      el.className = 'leaf-particle';
+
+      const isPink = Math.random() > 0.55;
+      const size = burst ? 11 + Math.random() * 8 : 9 + Math.random() * 6;
+      const angle = burst ? Math.random() * Math.PI * 2 : (Math.random() - 0.5) * 1.4;
+      const distance = burst ? 26 + Math.random() * 34 : 18 + Math.random() * 24;
+      const dx = burst ? Math.cos(angle) * distance : (Math.random() - 0.5) * 30;
+      const dy = burst ? Math.sin(angle) * distance - 10 : -16 - Math.random() * 26;
+      const rot0 = Math.round(Math.random() * 360);
+      const rot1 = rot0 + Math.round((Math.random() - 0.5) * 160);
+      const dur = burst ? 720 + Math.round(Math.random() * 260) : 780 + Math.round(Math.random() * 300);
+
+      el.style.width = size + 'px';
+      el.style.height = size + 'px';
+      el.style.setProperty('--p-x', x + 'px');
+      el.style.setProperty('--p-y', y + 'px');
+      el.style.setProperty('--p-dx', dx.toFixed(1) + 'px');
+      el.style.setProperty('--p-dy', dy.toFixed(1) + 'px');
+      el.style.setProperty('--p-rot0', rot0 + 'deg');
+      el.style.setProperty('--p-rot1', rot1 + 'deg');
+      el.style.setProperty('--p-dur', dur + 'ms');
+
+      const fill = isPink ? '#EC2685' : '#38853D';
+      el.innerHTML =
+        '<svg viewBox="0 0 24 24" width="100%" height="100%" fill="none">' +
+        '<path d="M4 4c7 .2 13 3.4 15.6 9.5 1.4 3.4.5 6.4-1.6 7.5-3.4 1.7-8.9-1-10.9-5.6C5.2 11 4.1 7 4 4Z" fill="' +
+        fill +
+        '" fill-opacity="0.82"/>' +
+        '</svg>';
+
+      trailLayer.appendChild(el);
+      window.setTimeout(() => el.remove(), dur + 40);
+    }
+
+    function spawnClickRipple(x, y) {
+      const ripple = document.createElement('span');
+      ripple.className = 'leaf-click-ripple';
+      ripple.style.setProperty('--r-x', x + 'px');
+      ripple.style.setProperty('--r-y', y + 'px');
+      trailLayer.appendChild(ripple);
+      window.setTimeout(() => ripple.remove(), 650);
+    }
+
+    window.addEventListener(
+      'mousemove',
+      (e) => {
+        const vx = e.clientX - mouseX;
+        mouseX = e.clientX;
+        mouseY = e.clientY;
+
+        if (!isVisible) {
+          isVisible = true;
+          ringX = mouseX;
+          ringY = mouseY;
+          leafCursor.classList.add('visible');
+          leafRing.classList.add('visible');
+        }
+
+        // Subtle aerodynamic tilt proportional to horizontal velocity
+        targetTilt = Math.max(-22, Math.min(22, vx * 0.9));
+
+        // Interactive hover detection
+        const hoveredInteractive = e.target && e.target.closest && e.target.closest(interactiveSelector);
+        leafCursor.classList.toggle('is-interactive', Boolean(hoveredInteractive));
+        leafRing.classList.toggle('is-interactive', Boolean(hoveredInteractive));
+
+        // Emit subtle trailing leaf particles when moving smoothly
+        const now = performance.now();
+        const dist = Math.hypot(mouseX - lastTrailX, mouseY - lastTrailY);
+        if (dist > 22 && now - lastTrailTime > 38) {
+          lastTrailX = mouseX;
+          lastTrailY = mouseY;
+          lastTrailTime = now;
+          spawnLeafParticle(mouseX + 6, mouseY + 6, false);
+        }
+      },
+      { passive: true }
+    );
+
+    document.addEventListener('mouseleave', () => {
+      isVisible = false;
+      leafCursor.classList.remove('visible');
+      leafRing.classList.remove('visible');
+    });
+
+    window.addEventListener('mousedown', (e) => {
+      leafCursor.classList.add('is-pressed');
+      leafRing.classList.add('is-pressed');
+      spawnClickRipple(e.clientX, e.clientY);
+      for (let i = 0; i < 5; i++) {
+        spawnLeafParticle(e.clientX, e.clientY, true);
+      }
+    });
+
+    window.addEventListener('mouseup', () => {
+      leafCursor.classList.remove('is-pressed');
+      leafRing.classList.remove('is-pressed');
+    });
+
+    function animateCursor() {
+      // Smooth spring follow for halo ring and subtle tilt decay for the leaf
+      ringX += (mouseX - ringX) * 0.16;
+      ringY += (mouseY - ringY) * 0.16;
+      currentTilt += (targetTilt - currentTilt) * 0.18;
+      targetTilt *= 0.9;
+
+      // Offset leaf tip cleanly at (mouseX - 4, mouseY - 4) so tip acts as pointer
+      leafCursor.style.transform = `translate3d(${(mouseX - 4).toFixed(1)}px, ${(mouseY - 4).toFixed(1)}px, 0) rotate(${currentTilt.toFixed(1)}deg)`;
+
+      const ringHalf = leafRing.offsetWidth ? leafRing.offsetWidth / 2 : 19;
+      leafRing.style.transform = `translate3d(${(ringX - ringHalf).toFixed(1)}px, ${(ringY - ringHalf).toFixed(1)}px, 0)`;
+
+      window.requestAnimationFrame(animateCursor);
+    }
+
+    window.requestAnimationFrame(animateCursor);
+  }
 })();
