@@ -1,6 +1,6 @@
 /**
  * EcoFEM — Sanitary Solutions
- * Vanilla JavaScript interactivity & multi-page-ready navigation helpers.
+ * Vanilla JavaScript luxury motion choreography, navigation & interactive controls.
  */
 (function () {
   'use strict';
@@ -39,19 +39,23 @@
   };
 
   /* ------------------------------------------------------------------------
-     1. Sticky Header Scroll State & Active Section Spy
+     1. Top Scroll Progress Bar & Sticky Header State
      ------------------------------------------------------------------------ */
   const header = document.getElementById('site-header');
+  const progressBar = document.getElementById('scroll-progress');
   const navLinks = document.querySelectorAll('.nav-link');
   const mobileLinks = document.querySelectorAll('.mobile-nav-link');
   const sectionIds = ['home', 'products', 'technology', 'applications', 'about', 'contact'];
 
-  function updateHeaderScroll() {
-    if (!header) return;
-    if (window.scrollY > 18) {
-      header.classList.add('scrolled');
-    } else {
-      header.classList.remove('scrolled');
+  function updateScrollEffects() {
+    const scrollTop = window.scrollY || document.documentElement.scrollTop;
+    if (header) {
+      header.classList.toggle('scrolled', scrollTop > 18);
+    }
+    if (progressBar) {
+      const docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      const pct = docHeight > 0 ? Math.min(100, (scrollTop / docHeight) * 100) : 0;
+      progressBar.style.width = pct.toFixed(2) + '%';
     }
   }
 
@@ -64,8 +68,8 @@
     });
   }
 
-  window.addEventListener('scroll', updateHeaderScroll, { passive: true });
-  updateHeaderScroll();
+  window.addEventListener('scroll', updateScrollEffects, { passive: true });
+  updateScrollEffects();
 
   if ('IntersectionObserver' in window) {
     const navObserver = new IntersectionObserver(
@@ -110,8 +114,18 @@
   }
 
   /* ------------------------------------------------------------------------
-     3. Scroll-Reveal Animations
+     3. Staggered Scroll-Reveal Choreography
      ------------------------------------------------------------------------ */
+  const revealGroups = document.querySelectorAll(
+    '.highlights-grid, .products-grid, .features-grid, .benefits-grid, .applications-grid, .gallery-grid'
+  );
+  revealGroups.forEach((group) => {
+    const children = group.querySelectorAll('.reveal');
+    children.forEach((child, idx) => {
+      child.style.setProperty('--reveal-delay', `${Math.min(idx, 5) * 85}ms`);
+    });
+  });
+
   const revealEls = document.querySelectorAll('.reveal');
   if ('IntersectionObserver' in window) {
     const revealObserver = new IntersectionObserver(
@@ -123,7 +137,7 @@
           }
         });
       },
-      { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
+      { threshold: 0.1, rootMargin: '0px 0px -30px 0px' }
     );
 
     revealEls.forEach((el) => revealObserver.observe(el));
@@ -132,7 +146,29 @@
   }
 
   /* ------------------------------------------------------------------------
-     4. Product Pre-selection & Inspection Modal
+     4. Subtle Hero Stage 3D-Tilt Micro-Interaction (Desktop Pointer)
+     ------------------------------------------------------------------------ */
+  const heroStage = document.querySelector('.hero-stage');
+  const prefersReducedMotion =
+    window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (heroStage && !prefersReducedMotion) {
+    heroStage.addEventListener('mousemove', (e) => {
+      const rect = heroStage.getBoundingClientRect();
+      const x = (e.clientX - rect.left) / rect.width - 0.5;
+      const y = (e.clientY - rect.top) / rect.height - 0.5;
+      const rotateY = (x * 6).toFixed(2);
+      const rotateX = (-y * 6).toFixed(2);
+      heroStage.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+    });
+
+    heroStage.addEventListener('mouseleave', () => {
+      heroStage.style.transform = 'rotateX(0deg) rotateY(0deg)';
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     5. Product Pre-selection & Inspection Modal
      ------------------------------------------------------------------------ */
   const productSelect = document.getElementById('product');
   const formEl = document.getElementById('enquiry-form');
@@ -210,7 +246,7 @@
   });
 
   /* ------------------------------------------------------------------------
-     5. Configuration Switcher (IoT vs Compact / Non-IoT)
+     6. Configuration Switcher (IoT vs Compact / Non-IoT)
      ------------------------------------------------------------------------ */
   const configTabs = document.querySelectorAll('.config-tab');
   const iotPanel = document.getElementById('config-iot');
@@ -232,7 +268,7 @@
   });
 
   /* ------------------------------------------------------------------------
-     6. Mobile Technical Specifications Accordion
+     7. Mobile Technical Specifications Accordion
      ------------------------------------------------------------------------ */
   const specAccItems = document.querySelectorAll('.spec-acc-item');
   specAccItems.forEach((item) => {
@@ -253,7 +289,7 @@
   });
 
   /* ------------------------------------------------------------------------
-     7. Single-Open FAQ Accordion
+     8. Single-Open FAQ Accordion
      ------------------------------------------------------------------------ */
   const faqItems = document.querySelectorAll('#faq-accordion .faq-item');
   faqItems.forEach((item) => {
@@ -274,7 +310,7 @@
   });
 
   /* ------------------------------------------------------------------------
-     8. Enquiry Form Validation & Submission
+     9. Enquiry Form Validation & Submission
      ------------------------------------------------------------------------ */
   const formErrorEl = document.getElementById('form-error');
   const formSuccessText = document.getElementById('form-success-text');
@@ -316,7 +352,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     9. Dynamic Footer Year
+     10. Dynamic Footer Year
      ------------------------------------------------------------------------ */
   const yearEl = document.getElementById('current-year');
   if (yearEl) {
